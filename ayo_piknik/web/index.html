@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -19,6 +20,8 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="A new Flutter project.">
+  <meta name="google-signin-client_id" content="376543460116-cq12mbhip6dg8rfhhb3vnt732auk7jd2.apps.googleusercontent.com">
+
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -33,6 +36,24 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+ <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-app.js";
+  import { getAuth } from "https://www.gstatic.com/firebasejs/12.3.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCurOZA-nofNNuu4bHKbgfWXIvmXOTE99M",
+    authDomain: "wisata-app-1d360.firebaseapp.com",
+    projectId: "wisata-app-1d360",
+    storageBucket: "wisata-app-1d360.firebasestorage.app",
+    messagingSenderId: "376543460116",
+    appId: "1:376543460116:web:fd283b69e4a6e136d2a001"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+</script>
+
   <script src="flutter_bootstrap.js" async></script>
 </body>
+
 </html>

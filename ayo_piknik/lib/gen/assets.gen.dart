@@ -9,7 +9,10 @@
 // ignore_for_file: type=lint
 // ignore_for_file: deprecated_member_use,directives_ordering,implicit_dynamic_list_literal,unnecessary_import
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart' as _svg;
+import 'package:vector_graphics/vector_graphics.dart' as _vg;
 
 class $AssetsIconsGen {
   const $AssetsIconsGen();
@@ -19,13 +22,14 @@ class $AssetsIconsGen {
       const AssetGenImage('assets/icons/3d-rotate.png');
 
   /// File path: assets/icons/all.svg
-  String get all => 'assets/icons/all.svg';
+  SvgGenImage get all => const SvgGenImage('assets/icons/all.svg');
 
   /// File path: assets/icons/archive-book.svg
-  String get archiveBook => 'assets/icons/archive-book.svg';
+  SvgGenImage get archiveBook =>
+      const SvgGenImage('assets/icons/archive-book.svg');
 
   /// File path: assets/icons/beach.svg
-  String get beach => 'assets/icons/beach.svg';
+  SvgGenImage get beach => const SvgGenImage('assets/icons/beach.svg');
 
   /// File path: assets/icons/check.png
   AssetGenImage get check => const AssetGenImage('assets/icons/check.png');
@@ -38,13 +42,13 @@ class $AssetsIconsGen {
   AssetGenImage get copy => const AssetGenImage('assets/icons/copy.png');
 
   /// File path: assets/icons/culture.svg
-  String get culture => 'assets/icons/culture.svg';
+  SvgGenImage get culture => const SvgGenImage('assets/icons/culture.svg');
 
   /// File path: assets/icons/explore.svg
-  String get explore => 'assets/icons/explore.svg';
+  SvgGenImage get explore => const SvgGenImage('assets/icons/explore.svg');
 
   /// File path: assets/icons/games.svg
-  String get games => 'assets/icons/games.svg';
+  SvgGenImage get games => const SvgGenImage('assets/icons/games.svg');
 
   /// File path: assets/icons/image-upload.png
   AssetGenImage get imageUpload =>
@@ -59,16 +63,16 @@ class $AssetsIconsGen {
       const AssetGenImage('assets/icons/location_white.png');
 
   /// File path: assets/icons/menu-board.svg
-  String get menuBoard => 'assets/icons/menu-board.svg';
+  SvgGenImage get menuBoard => const SvgGenImage('assets/icons/menu-board.svg');
 
   /// File path: assets/icons/moneys.png
   AssetGenImage get moneys => const AssetGenImage('assets/icons/moneys.png');
 
   /// File path: assets/icons/mountain.svg
-  String get mountain => 'assets/icons/mountain.svg';
+  SvgGenImage get mountain => const SvgGenImage('assets/icons/mountain.svg');
 
   /// File path: assets/icons/order.svg
-  String get order => 'assets/icons/order.svg';
+  SvgGenImage get order => const SvgGenImage('assets/icons/order.svg');
 
   /// File path: assets/icons/personalcard.png
   AssetGenImage get personalcard =>
@@ -79,16 +83,17 @@ class $AssetsIconsGen {
       const AssetGenImage('assets/icons/profile-circle.png');
 
   /// File path: assets/icons/profile-partner.svg
-  String get profilePartner => 'assets/icons/profile-partner.svg';
+  SvgGenImage get profilePartner =>
+      const SvgGenImage('assets/icons/profile-partner.svg');
 
   /// File path: assets/icons/profile.svg
-  String get profile => 'assets/icons/profile.svg';
+  SvgGenImage get profile => const SvgGenImage('assets/icons/profile.svg');
 
   /// File path: assets/icons/save.svg
-  String get save => 'assets/icons/save.svg';
+  SvgGenImage get save => const SvgGenImage('assets/icons/save.svg');
 
   /// File path: assets/icons/scan.svg
-  String get scan => 'assets/icons/scan.svg';
+  SvgGenImage get scan => const SvgGenImage('assets/icons/scan.svg');
 
   /// File path: assets/icons/task.png
   AssetGenImage get task => const AssetGenImage('assets/icons/task.png');
@@ -101,7 +106,8 @@ class $AssetsIconsGen {
   AssetGenImage get ticket => const AssetGenImage('assets/icons/ticket.png');
 
   /// File path: assets/icons/transaction-partner.svg
-  String get transactionPartner => 'assets/icons/transaction-partner.svg';
+  SvgGenImage get transactionPartner =>
+      const SvgGenImage('assets/icons/transaction-partner.svg');
 
   /// File path: assets/icons/video-time.png
   AssetGenImage get videoTime =>
@@ -348,4 +354,78 @@ class AssetGenImageAnimation {
   final bool isAnimation;
   final Duration duration;
   final int frames;
+}
+
+class SvgGenImage {
+  const SvgGenImage(this._assetName, {this.size, this.flavors = const {}})
+    : _isVecFormat = false;
+
+  const SvgGenImage.vec(this._assetName, {this.size, this.flavors = const {}})
+    : _isVecFormat = true;
+
+  final String _assetName;
+  final Size? size;
+  final Set<String> flavors;
+  final bool _isVecFormat;
+
+  _svg.SvgPicture svg({
+    Key? key,
+    bool matchTextDirection = false,
+    AssetBundle? bundle,
+    String? package,
+    double? width,
+    double? height,
+    BoxFit fit = BoxFit.contain,
+    AlignmentGeometry alignment = Alignment.center,
+    bool allowDrawingOutsideViewBox = false,
+    WidgetBuilder? placeholderBuilder,
+    String? semanticsLabel,
+    bool excludeFromSemantics = false,
+    _svg.SvgTheme? theme,
+    _svg.ColorMapper? colorMapper,
+    ColorFilter? colorFilter,
+    Clip clipBehavior = Clip.hardEdge,
+    @deprecated Color? color,
+    @deprecated BlendMode colorBlendMode = BlendMode.srcIn,
+    @deprecated bool cacheColorFilter = false,
+  }) {
+    final _svg.BytesLoader loader;
+    if (_isVecFormat) {
+      loader = _vg.AssetBytesLoader(
+        _assetName,
+        assetBundle: bundle,
+        packageName: package,
+      );
+    } else {
+      loader = _svg.SvgAssetLoader(
+        _assetName,
+        assetBundle: bundle,
+        packageName: package,
+        theme: theme,
+        colorMapper: colorMapper,
+      );
+    }
+    return _svg.SvgPicture(
+      loader,
+      key: key,
+      matchTextDirection: matchTextDirection,
+      width: width,
+      height: height,
+      fit: fit,
+      alignment: alignment,
+      allowDrawingOutsideViewBox: allowDrawingOutsideViewBox,
+      placeholderBuilder: placeholderBuilder,
+      semanticsLabel: semanticsLabel,
+      excludeFromSemantics: excludeFromSemantics,
+      colorFilter:
+          colorFilter ??
+          (color == null ? null : ColorFilter.mode(color, colorBlendMode)),
+      clipBehavior: clipBehavior,
+      cacheColorFilter: cacheColorFilter,
+    );
+  }
+
+  String get path => _assetName;
+
+  String get keyName => _assetName;
 }

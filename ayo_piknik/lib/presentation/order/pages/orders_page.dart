@@ -1,0 +1,149 @@
+import 'package:ayo_piknik/gen/assets.gen.dart';
+import 'package:ayo_piknik/presentation/components/spaces.dart';
+import 'package:ayo_piknik/presentation/constants/colors.dart';
+import 'package:ayo_piknik/presentation/order/models/order_model.dart';
+import 'package:ayo_piknik/presentation/order/widgets/card_order.dart';
+import 'package:ayo_piknik/presentation/order/widgets/empty_order_widget.dart';
+import 'package:flutter/material.dart';
+
+class OrdersPage extends StatelessWidget {
+  const OrdersPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    List<OrderModel> orders = [
+      OrderModel(
+        ticket: "CWB - 123456789012",
+        date: "24 Des 2024 • 11:02",
+        destination: "Adventure Fun Pass",
+        price: "120000",
+        status: "Pending",
+        voucher: [
+          VoucherModel(
+            number: "Voucher  1",
+            description: "Pax (85 cm and above)",
+            qrCode: Assets.images.qrCode.path,
+          ),
+          VoucherModel(
+            number: "Voucher  2",
+            description: "Pax (85 cm and above)",
+            qrCode: Assets.images.qrCode.path,
+          ),
+          VoucherModel(
+            number: "Voucher  3",
+            description: "Pax (85 cm and above)",
+            qrCode: Assets.images.qrCode.path,
+          ),
+        ],
+      ),
+      OrderModel(
+        ticket: "CWB - 123456789013",
+        date: "24 Des 2024 • 11:02",
+        destination: "Adventure Fun Pass",
+        price: "120000",
+        status: "Selesai",
+        voucher: [
+          VoucherModel(
+            number: "Voucher  1",
+            description: "Pax (85 cm and above)",
+            qrCode: Assets.images.qrCode.path,
+          ),
+          VoucherModel(
+            number: "Voucher  2",
+            description: "Pax (85 cm and above)",
+            qrCode: Assets.images.qrCode.path,
+          ),
+          VoucherModel(
+            number: "Voucher  3",
+            description: "Pax (85 cm and above)",
+            qrCode: Assets.images.qrCode.path,
+          ),
+        ],
+      ),
+      OrderModel(
+        ticket: "CWB - 123456789014",
+        date: "24 Des 2024 • 11:02",
+        destination: "Adventure Fun Pass",
+        price: "120000",
+        status: "Pending",
+        voucher: [
+          VoucherModel(
+            number: "Voucher  1",
+            description: "Pax (85 cm and above)",
+            qrCode: Assets.images.qrCode.path,
+          ),
+          VoucherModel(
+            number: "Voucher  2",
+            description: "Pax (85 cm and above)",
+            qrCode: Assets.images.qrCode.path,
+          ),
+          VoucherModel(
+            number: "Voucher  3",
+            description: "Pax (85 cm and above)",
+            qrCode: Assets.images.qrCode.path,
+          ),
+          VoucherModel(
+            number: "Voucher  4",
+            description: "Pax (85 cm and above)",
+            qrCode: Assets.images.qrCode.path,
+          ),
+        ],
+      ),
+      OrderModel(
+        ticket: "CWB - 123456789013",
+        date: "24 Des 2024 • 11:02",
+        destination: "Adventure Fun Pass",
+        price: "120000",
+        status: "Selesai",
+        voucher: [
+          VoucherModel(
+            number: "Voucher  1",
+            description: "Pax (85 cm and above)",
+            qrCode: Assets.images.qrCode.path,
+          ),
+          VoucherModel(
+            number: "Voucher  2",
+            description: "Pax (85 cm and above)",
+            qrCode: Assets.images.qrCode.path,
+          ),
+          VoucherModel(
+            number: "Voucher  3",
+            description: "Pax (85 cm and above)",
+            qrCode: Assets.images.qrCode.path,
+          ),
+        ],
+      ),
+    ];
+    
+
+    return Scaffold(
+      backgroundColor:
+          orders.isEmpty ? AppColors.white : AppColors.lightBackground,
+      appBar: AppBar(
+        centerTitle: true,
+        backgroundColor: AppColors.primary,
+        leading: const SizedBox.shrink(),
+        title: const Text(
+          "Daftar Pesanan",
+          style: TextStyle(
+            fontSize: 18.0,
+            fontWeight: FontWeight.w600,
+            color: AppColors.white,
+          ),
+        ),
+        actions: const [],
+      ),
+      body: orders.isEmpty
+          ? const EmptyOrderWidget()
+          : ListView.separated(
+              itemCount: orders.length,
+              separatorBuilder: (BuildContext context, int index) {
+                return const SpaceHeight(8);
+              },
+              itemBuilder: (BuildContext context, int index) {
+                return CardOrder(order: orders[index]);
+              },
+            ),
+    );
+  }
+}
