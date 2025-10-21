@@ -1,3 +1,4 @@
+import 'package:ayo_piknik/data/datasources/auth_local_datasource.dart';
 import 'package:ayo_piknik/data/models/request/login_request_model.dart';
 import 'package:ayo_piknik/gen/assets.gen.dart';
 import 'package:ayo_piknik/presentation/auth/bloc/bloc/login_bloc.dart';
@@ -192,8 +193,9 @@ class _LoginPageState extends State<LoginPage> {
                   listener: (context, state) {
                     state.maybeWhen(
                       orElse: () {},
-                      success: (model) {
+                      success: (model) async {
                         context.pushReplacement(HomePage());
+                        await Authlocaldatasource().saveAuthData(model);
                       },
                       error: (message) {
                         context.showSnackBar(message, AppColors.red);

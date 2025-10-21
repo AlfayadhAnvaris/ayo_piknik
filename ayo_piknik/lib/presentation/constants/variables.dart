@@ -1,3 +1,3 @@
 class Variables {
-  static const String baseUrl = 'http://192.168.198.108:8000';
+  static const String baseUrl = 'http://10.112.79.108:8000';
 }

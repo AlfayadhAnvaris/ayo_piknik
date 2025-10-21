@@ -1,6 +1,6 @@
 import 'package:ayo_piknik/data/datasources/auth_remote_datasource.dart';
 import 'package:ayo_piknik/presentation/auth/bloc/bloc/login_bloc.dart';
-import 'package:ayo_piknik/presentation/auth/pages/login_page.dart';
+import 'package:ayo_piknik/presentation/auth/pages/splash_page.dart';
 import 'package:ayo_piknik/presentation/constants/colors.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +43,7 @@ class MyApp extends StatelessWidget {
             iconTheme: const IconThemeData(color: AppColors.primary),
           ),
         ),
-        home: const LoginPage(),
+        home: const SplashPage(),
       ),
     );
   }
